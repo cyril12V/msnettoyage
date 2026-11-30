@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articles } from "@/data/articles";
 import { casClients } from "@/data/cas-clients";
 import { landings } from "@/data/landings";
 import { realisations } from "@/data/realisations";
@@ -66,6 +67,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: ville.base ? 0.9 : 0.8,
     })),
+
+      // Les articles de conseil, et leur page de liste. Rien n'y entre tant qu'il
+      // n'y a pas d'article : une URL au sitemap qui répond 404 fait perdre au
+      // sitemap entier la confiance que Google lui accorde.
+      ...(articles.length
+        ? [
+            {
+              url: absoluteUrl("/blog"),
+              changeFrequency: "monthly" as const,
+              priority: 0.6,
+            },
+            ...articles.map((article) => ({
+              url: absoluteUrl(`/blog/${article.slug}`),
+              changeFrequency: "yearly" as const,
+              priority: 0.5,
+            })),
+          ]
+        : []),
 
     {
       url: absoluteUrl("/mentions-legales"),
