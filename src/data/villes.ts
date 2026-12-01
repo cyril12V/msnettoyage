@@ -445,7 +445,7 @@ export const villes: readonly Ville[] = [
     codePostal: "77400",
     requete: "Nettoyage à Lagny-sur-Marne",
     h1: "Nettoyage professionnel à Lagny-sur-Marne (77400)",
-    metaTitle: "Nettoyage à Lagny-sur-Marne (77400) | MS Nettoyages",
+    metaTitle: "Ménage et nettoyage à Lagny-sur-Marne (77400) | MS Nettoyages",
     metaDescription:
       "Nettoyage professionnel à Lagny-sur-Marne : ménage à domicile, entretien de commerces, remise en état de logements anciens. Devis gratuit sous 24 h.",
     lede: "MS Nettoyages intervient à Lagny-sur-Marne (77400) et dans les communes de la boucle de la Marne, pour le ménage à domicile, l'entretien de commerces et la remise en état de logements.",
@@ -526,7 +526,7 @@ export const villes: readonly Ville[] = [
     codePostal: "77200",
     requete: "Nettoyage à Torcy",
     h1: "Nettoyage professionnel à Torcy (77200)",
-    metaTitle: "Nettoyage professionnel à Torcy (77200) | MS Nettoyages",
+    metaTitle: "Nettoyage de bureaux et ménage à Torcy (77200) | MS Nettoyages",
     metaDescription:
       "Nettoyage à Torcy et dans le Val Maubuée : entretien de bureaux, ménage de résidence, fin de chantier et rotation locative. Devis gratuit sous 24 h.",
     lede: "MS Nettoyages intervient à Torcy (77200), ville-centre du Val Maubuée, pour l'entretien de bureaux, le ménage de résidences et la remise en état de logements.",
