@@ -223,8 +223,12 @@ describe("page pilier", () => {
     expect(pilier?.enBref).toContain("MS Nettoyages");
   });
 
-  it("détaille les sept prestations de l'entreprise", () => {
-    expect(pilier?.servicesDetailles).toHaveLength(7);
+  it("détaille les huit prestations de l'entreprise", () => {
+    // Sept au lancement, huit depuis l'ajout du nettoyage de commerce, confirmé
+    // par le client le 1er décembre 2026. Le compte est verrouillé ici pour
+    // qu'une prestation ajoutée dans `landings.ts` ne reste pas absente de la
+    // page pilier, qui est la seule à présenter l'offre entière.
+    expect(pilier?.servicesDetailles).toHaveLength(8);
 
     for (const service of pilier?.servicesDetailles ?? []) {
       expect(service.texte.length, `trop court : ${service.titre}`).toBeGreaterThanOrEqual(200);

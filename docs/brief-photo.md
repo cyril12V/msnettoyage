@@ -7,7 +7,8 @@ respecter pour toute nouvelle photo.
 
 ## 1. État des lieux
 
-**Tous les emplacements du site sont pourvus.** 21 visuels en place.
+**Tous les emplacements du site sont pourvus.** 21 visuels d'origine, plus 11 photos réelles de
+l'entreprise, listées dans [`public/images/README.md`](../public/images/README.md).
 
 | Emplacement               | Fichier                                        | Format       | État     |
 | ------------------------- | ---------------------------------------------- | ------------ | -------- |
@@ -42,9 +43,34 @@ du chariot de matériel : elle faisait doublon avec le visuel « bureau » des u
 
 ---
 
+## 1 bis. Lot de photos du 1er décembre 2026
+
+Le client a transmis 89 photos de téléphone par messagerie. **Sept ont été retenues**, converties en
+WebP et mises en ligne sous le préfixe `rapport-photo-` : quatre dans la galerie de résultat de
+`/nettoyage-maison` (salle de bains, paroi de douche, cuisine, chambre), trois dans celle de
+`/nettoyage-bureau` (deux salles de réunion, un espace collectif).
+
+Trois limites de ce lot, à connaître avant la prochaine demande de photos :
+
+1. **1024 px sur le grand côté au maximum.** Le brief en demande 1600, 2000 de préférence. Ces
+   photos ne tiennent donc que dans les galeries 9:16, pas dans le visuel d'accroche ni dans les
+   vignettes d'univers. Demander les originaux plutôt que des envois par messagerie, qui
+   recompressent systématiquement.
+2. **Aucune photo de commerce.** Pas de vitrine, pas de surface de vente, pas de salon ni de
+   restaurant : le lot ne contient que des logements et des espaces collectifs. La page
+   `/nettoyage-commerce` reste donc illustrée par un visuel générique. C'est la demande photo la
+   plus utile à formuler maintenant : une vitrine avant ouverture, un sol de surface de vente, des
+   sanitaires ouverts à la clientèle.
+3. **Écartées pour confidentialité.** Quatre photos montraient une information appartenant au
+   client final : un écran d'ordinateur allumé, un tableau de clés étiquetées, un sac à main et des
+   effets personnels sur un plan de travail, une fiche imprimée lisible. Elles ne peuvent pas
+   figurer sur le site, même floutées. Rappeler la règle 3 ci-dessous au moment de la prise de vue.
+
+---
+
 ## 2. Point de vigilance sur le lot actuel
 
-Les 21 visuels en place sont **générés par intelligence artificielle**. Ils sont cohérents,
+Les 21 visuels d'origine sont **générés par intelligence artificielle**. Ils sont cohérents,
 correctement cadrés et au bon format, mais ils ne montrent aucune intervention réelle de
 l'entreprise.
 
@@ -57,9 +83,11 @@ Deux conséquences à connaître :
    prétendre documenter une intervention précise. Les présenter comme des réalisations de
    l'entreprise le serait.
 
-Les 14 photos réellement fournies par le client sont conservées dans `design/photos-client/`. Elles
-ne sont plus affichées, toutes en portrait 9:16 et prises dans un seul lieu, mais elles restent la
-seule matière authentique disponible.
+Les 14 photos du premier envoi sont conservées dans `design/photos-client/` ; quatre d'entre elles
+sont affichées sur `/menage-airbnb` sous le préfixe `rapport-photo-`. Sept photos du lot du
+1er décembre 2026 les ont rejointes sur `/nettoyage-maison` et `/nettoyage-bureau`. Ce sont les
+onze seuls visuels authentiques du site, et les seuls autorisés dans un bloc qui montre un
+résultat.
 
 ---
 

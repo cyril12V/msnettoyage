@@ -204,6 +204,13 @@ export const villes: readonly Ville[] = [
         libelleLien: "En savoir plus sur le nettoyage de bureaux",
       },
       {
+        titre: "Nettoyage de commerces et locaux recevant du public",
+        texte:
+          "Une boutique, un salon de coiffure, un cabinet ou un restaurant se jugent sur leur vitrine, leurs sols et leurs sanitaires, et se nettoient quand le rideau est baissé. Nous intervenons avant l'ouverture ou après la fermeture, dans tout Paris : vitrine et porte d'entrée reprises à chaque passage, sols à fort passage traités selon le revêtement, sanitaires de la clientèle, comptoir, cabines d'essayage et réserve. Le créneau est fixé à la signature et tenu, parce qu'un commerce ne ferme pas pour être nettoyé.",
+        lien: "nettoyage-commerce",
+        libelleLien: "En savoir plus sur le nettoyage de commerce",
+      },
+      {
         titre: "Ménage pour particuliers",
         texte:
           "Vous manquez de temps ou souhaitez déléguer l'entretien courant de votre domicile ? Notre service de ménage pour particuliers à Paris couvre le nettoyage hebdomadaire ou bimensuel de votre appartement ou maison. Même intervenant à chaque passage, planning fixe, accès sécurisé : tout est organisé pour que vous n'ayez à vous occuper de rien.",

@@ -295,6 +295,32 @@ describe("maillage interne", () => {
     }
   });
 
+  it("pose chaque lien contextuel sur un texte existant, vers une prestation existante", () => {
+    // Le lien est posé sur la première occurrence d'un texte du corps de page.
+    // Si le paragraphe est réécrit sans ce texte, le lien disparaît
+    // silencieusement : la page reste correcte, le maillage est perdu.
+    for (const landing of landings) {
+      if (!landing.lienContextuel) continue;
+      const { texte, slug } = landing.lienContextuel;
+
+      expect(getLanding(slug), `${landing.slug} → ${slug}`).toBeDefined();
+      expect(slug, `${landing.slug} se lie à elle-même`).not.toBe(landing.slug);
+      expect(
+        landing.corps.some((paragraphe) => paragraphe.includes(texte)),
+        `« ${texte} » absent du corps de ${landing.slug}`,
+      ).toBe(true);
+    }
+  });
+
+  it("relie le nettoyage de bureaux et le nettoyage de commerce dans les deux sens", () => {
+    // Les deux prestations sont voisines et se confondent dans les recherches.
+    // Chacune doit dire en quoi elle diffère de l'autre et y renvoyer, sans
+    // quoi le visiteur arrivé sur la mauvaise page repart au lieu de glisser
+    // vers la bonne.
+    expect(getLanding("nettoyage-bureau")?.lienContextuel?.slug).toBe("nettoyage-commerce");
+    expect(getLanding("nettoyage-commerce")?.lienContextuel?.slug).toBe("nettoyage-bureau");
+  });
+
   it("retrouve une page par slug et rend undefined sinon", () => {
     expect(getLanding("menage-airbnb")?.libelleCourt).toBe("Ménage Airbnb");
     expect(getLanding("menage-airbnb-meaux")).toBeUndefined();

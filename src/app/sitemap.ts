@@ -52,12 +52,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Les pages de prestation portent le référencement sur le « quoi » :
     // priorité haute, juste sous la page d'accueil.
-    ...landings.map((landing) => ({
-      url: absoluteUrl(`/${landing.slug}`),
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-      ...(landing.image ? { images: [absoluteUrl(landing.image)] } : {}),
-    })),
+    //
+    // Les photos des sections éditoriales sont déclarées avec le visuel de la
+    // page : ce sont les seules images du site qui documentent une
+    // intervention réelle, donc celles qui ont le plus à gagner à remonter
+    // dans Google Images, où « après nettoyage » est une requête courante.
+    ...landings.map((landing) => {
+      const images = [
+        ...(landing.image ? [landing.image] : []),
+        ...(landing.sectionsEditoriales ?? []).flatMap(
+          (section) => section.photos?.images.map((image) => image.src) ?? [],
+        ),
+      ];
+
+      return {
+        url: absoluteUrl(`/${landing.slug}`),
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+        ...(images.length ? { images: images.map((chemin) => absoluteUrl(chemin)) } : {}),
+      };
+    }),
 
     // Les pages villes portent le « où ». Priorité légèrement inférieure : ce
     // sont les prestations qui doivent capter en premier, les villes captent la
@@ -68,23 +82,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: ville.base ? 0.9 : 0.8,
     })),
 
-      // Les articles de conseil, et leur page de liste. Rien n'y entre tant qu'il
-      // n'y a pas d'article : une URL au sitemap qui répond 404 fait perdre au
-      // sitemap entier la confiance que Google lui accorde.
-      ...(articles.length
-        ? [
-            {
-              url: absoluteUrl("/blog"),
-              changeFrequency: "monthly" as const,
-              priority: 0.6,
-            },
-            ...articles.map((article) => ({
-              url: absoluteUrl(`/blog/${article.slug}`),
-              changeFrequency: "yearly" as const,
-              priority: 0.5,
-            })),
-          ]
-        : []),
+    // Les articles de conseil, et leur page de liste. Rien n'y entre tant qu'il
+    // n'y a pas d'article : une URL au sitemap qui répond 404 fait perdre au
+    // sitemap entier la confiance que Google lui accorde.
+    ...(articles.length
+      ? [
+          {
+            url: absoluteUrl("/blog"),
+            changeFrequency: "monthly" as const,
+            priority: 0.6,
+          },
+          ...articles.map((article) => ({
+            url: absoluteUrl(`/blog/${article.slug}`),
+            changeFrequency: "yearly" as const,
+            priority: 0.5,
+          })),
+        ]
+      : []),
 
     {
       url: absoluteUrl("/mentions-legales"),

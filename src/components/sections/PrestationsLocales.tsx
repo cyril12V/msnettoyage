@@ -8,7 +8,7 @@ import { landings } from "@/data/landings";
  * Liens vers les pages d'atterrissage locales.
  *
  * Ce bloc n'est pas décoratif : c'est lui qui transmet l'autorité de la page
- * d'accueil, la plus liée du site, vers les six pages qui visent chacune une
+ * d'accueil, la plus liée du site, vers les sept pages qui visent chacune une
  * requête précise. Sans ce maillage, ces pages resteraient orphelines et
  * Google les explorerait rarement.
  *

@@ -77,6 +77,14 @@ export type Landing = {
   /** Corps de page, trois paragraphes minimum. */
   corps: readonly string[];
   /**
+   * Lien placé dans le corps de page, sur la première occurrence de `texte`,
+   * vers la prestation voisine la plus souvent demandée avec celle-ci. Même
+   * mécanisme que `lienContextuel` dans `villes.ts` : le texte existe déjà
+   * dans un paragraphe, le lien ne réécrit rien, et l'ancre nomme la page
+   * d'arrivée plutôt qu'un « en savoir plus » qui n'apprend rien au moteur.
+   */
+  lienContextuel?: { texte: string; slug: string };
+  /**
    * Section tarifaire.
    *
    * « Combien ça coûte » est la première question de tout visiteur et l'une des
@@ -179,6 +187,54 @@ export const landings: readonly Landing[] = [
         },
       ],
     },
+    sectionsEditoriales: [
+      {
+        id: "resultat-en-photos",
+        titre: "À quoi ressemble un logement à la fin de l'intervention ?",
+        intro:
+          "Les photos ci-dessous ont été prises par MS Nettoyages à la fin d'interventions réelles, pièce par pièce, au moment où l'intervenant quitte les lieux. Elles montrent l'état dans lequel un logement est rendu plutôt qu'une mise en scène, et elles disent mieux que n'importe quel argument ce que recouvre la prestation.",
+        format: "cartes",
+        elements: [
+          {
+            titre: "Une cuisine rendue dégagée, pas seulement essuyée",
+            texte:
+              "Les plans de travail sont libérés de ce qui traîne, les appareils de petite taille remis à leur place et les surfaces reprises une par une, crédence comprise. L'inox et la vitrocéramique se terminent au sec, sinon ils gardent un voile visible en lumière rasante. Le sol passe en dernier, une fois que plus rien ne risque de retomber dessus.",
+          },
+          {
+            titre: "Une salle de bains sans voile de calcaire",
+            texte:
+              "Une paroi de douche se détartre avec un produit acide et du temps de pose, jamais à la force du poignet : frotter une vitre entartrée à sec la raye et le dépôt revient plus vite ensuite. Robinetterie, joints, bonde et miroir sont repris dans le même passage, puis séchés. C'est la pièce où le travail se voit le plus, et où il se dégrade le plus vite s'il est bâclé.",
+          },
+          {
+            titre: "Des chambres remises en configuration",
+            texte:
+              "Dans une chambre, l'essentiel du résultat tient au rangement et aux sols : dépoussiérage des surfaces et des plinthes, aspiration sous le lit, lavage adapté au revêtement. Le changement des draps et la disposition du linge de toilette se font sur demande, et sont compris d'office dans les prestations de location courte durée. La pièce est rendue prête à être occupée le soir même.",
+          },
+        ],
+        photos: {
+          legende:
+            "Photos prises par MS Nettoyages à la fin d'interventions réelles : salle de bains détartrée, paroi de douche sans trace, cuisine et chambre rendues en l'état.",
+          images: [
+            {
+              src: "/images/rapport-photo-salle-de-bain-carrelage.webp",
+              alt: "Salle de bains après intervention, paroi de douche sans trace et sol carrelé lavé",
+            },
+            {
+              src: "/images/rapport-photo-paroi-de-douche-vitree.webp",
+              alt: "Paroi de douche vitrée après détartrage, verre sans trace et serviette propre sur le sèche-serviettes",
+            },
+            {
+              src: "/images/rapport-photo-cuisine-ilot.webp",
+              alt: "Cuisine après nettoyage, îlot et plans de travail dégagés, sol carrelé lavé",
+            },
+            {
+              src: "/images/rapport-photo-chambre-lit-fait.webp",
+              alt: "Chambre remise en ordre, lit fait, serviettes pliées et sol stratifié aspiré puis lavé",
+            },
+          ],
+        },
+      },
+    ],
     faq: [
       {
         question: "Faut-il être présent pendant le nettoyage de la maison ?",
@@ -232,7 +288,9 @@ export const landings: readonly Landing[] = [
       "Deux postes pèsent bien plus que les autres dans la perception qu'ont vos équipes de la propreté des locaux : les sanitaires et l'espace de restauration. Ce sont les deux endroits où un manquement se remarque immédiatement, et les deux qui reviennent systématiquement dans les remontées internes. Nous les traitons à chaque passage, quelle que soit la fréquence retenue.",
       "Les immeubles de bureaux franciliens, en particulier dans le quartier central des affaires, à La Défense et sur les axes tertiaires du 92 et du 93, imposent des règles d'accès strictes : badge nominatif, enregistrement préalable des intervenants au poste de sécurité, plages horaires fixées par le gestionnaire de l'immeuble, parfois obligation de passer par le monte-charge. Nous fournissons la liste nominative de nos intervenants et leurs justificatifs au démarrage du contrat, ce qui évite de perdre une intervention sur un refus d'accès.",
       "Nous affectons les mêmes intervenants à votre site. Ils connaissent la configuration des lieux, l'alarme, les codes d'accès et les zones sensibles, ce qui réduit le temps d'intervention et rend le résultat régulier d'une semaine sur l'autre. Tous sont déclarés, et l'entreprise est couverte par une assurance responsabilité civile professionnelle.",
+      "Un local qui reçoit du public obéit à une autre logique. La surface de vente d'une boutique, l'accueil d'une agence ou la salle d'un salon de coiffure se traitent avant l'ouverture des portes, et la vitrine y pèse autant que les sols. C'est l'objet de notre nettoyage de commerce, prestation distincte de celle-ci, souvent commandée en même temps lorsqu'une entreprise occupe à la fois des bureaux et un espace ouvert à la clientèle.",
     ],
+    lienContextuel: { texte: "nettoyage de commerce", slug: "nettoyage-commerce" },
     tarification: {
       question: "Combien coûte le nettoyage de bureaux à Paris ?",
       reponse:
@@ -265,6 +323,50 @@ export const landings: readonly Landing[] = [
         },
       ],
     },
+    sectionsEditoriales: [
+      {
+        id: "salles-de-reunion",
+        titre: "Comment traitons-nous les salles de réunion et les espaces collectifs ?",
+        intro:
+          "Les bureaux individuels se ressemblent d'un site à l'autre. Ce sont les salles de réunion, les halls et les espaces de pause qui font la différence, parce qu'ils servent à tout le monde et que personne ne les range. Voici comment nous les traitons, et à quoi ressemble une salle rendue à la fin d'un passage.",
+        format: "cartes",
+        elements: [
+          {
+            titre: "La salle de réunion, traitée quand elle est libre",
+            texte:
+              "Une salle de réunion ne se nettoie pas en même temps que les postes de travail : elle se traite quand elle est vide, entre deux réservations ou après le dernier créneau de la journée. Nous dégageons et essuyons le plateau de table, remettons les sièges en place, aspirons dessous, où s'accumulent miettes et poussière, et dépoussiérons l'écran et le tableau. La salle est rendue prête pour la réunion suivante, pas seulement propre.",
+          },
+          {
+            titre: "Les espaces collectifs, qui se voient en premier",
+            texte:
+              "Le hall, le couloir d'accueil et l'espace de pause sont les premières pièces que traverse un visiteur, et les dernières dont on s'occupe quand le temps manque. Nous les traitons à chaque passage : sols, tables, points de contact et corbeilles. Dans un espace de restauration, le micro-ondes et le plan de travail sont repris à chaque fois, parce qu'une trace oubliée à cet endroit est vue par tout le monde dès le lendemain matin.",
+          },
+          {
+            titre: "Les grandes surfaces vitrées, à la raclette",
+            texte:
+              "Cloisons vitrées, portes et baies se nettoient au mouilleur puis à la raclette, bords séchés à la microfibre : c'est la seule méthode qui ne laisse ni voile ni trace de passage sur une grande surface. Les produits en aérosol, pratiques sur une petite vitre, saturent le verre dès que la surface dépasse quelques mètres carrés et marquent les joints. Les vitres en hauteur ou en façade font l'objet d'un devis distinct.",
+          },
+        ],
+        photos: {
+          legende:
+            "Photos prises par MS Nettoyages à la fin d'interventions : salle de réunion rendue prête, sièges remis en place et sols carrelés lavés.",
+          images: [
+            {
+              src: "/images/rapport-photo-salle-de-reunion-baie-vitree.webp",
+              alt: "Grande salle de réunion après intervention, table dégagée, chaises alignées et sol carrelé lavé",
+            },
+            {
+              src: "/images/rapport-photo-salle-de-reunion-table.webp",
+              alt: "Salle de réunion et son office en arrière-plan, sièges remis en place après le passage de l'équipe",
+            },
+            {
+              src: "/images/rapport-photo-salle-de-reception-carrelage.webp",
+              alt: "Espace collectif carrelé après lavage du sol, grande table en bois dégagée et chaises rangées",
+            },
+          ],
+        },
+      },
+    ],
     faq: [
       {
         question: "À quelle heure intervenez-vous dans les bureaux ?",
@@ -280,6 +382,179 @@ export const landings: readonly Landing[] = [
         question: "Fournissez-vous les consommables sanitaires ?",
         answer:
           "Oui, sur demande. Papier toilette, essuie-mains et savon peuvent être inclus au contrat et réapprovisionnés à chaque passage, ou rester à votre charge si vous avez déjà un fournisseur. Les deux formules sont chiffrées séparément dans le devis.",
+      },
+    ],
+  },
+  {
+    slug: "nettoyage-commerce",
+    requete: "Nettoyage de commerce à Paris et en Île-de-France",
+    libelleCourt: "Nettoyage de commerce",
+    h1: "Nettoyage de commerce à Paris : intervention calée sur vos horaires",
+    metaTitle: "Nettoyage de commerce Paris & Île-de-France | MS Nettoyages",
+    metaDescription:
+      "Nettoyage de commerce à Paris et en Île-de-France : vitrine, sols à fort passage et sanitaires de la clientèle, avant l'ouverture ou après la fermeture.",
+    lede: "Le nettoyage de commerce est l'entretien d'un local qui reçoit du public, boutique, salon, cabinet ou restaurant, réalisé avant l'ouverture ou après la fermeture pour ne pas interrompre l'activité. MS Nettoyages l'assure à Paris et dans les communes voisines.",
+    icon: "store",
+    image: "/images/univers-commerce.jpg",
+    sources: [
+      {
+        titre:
+          "Service-Public : règles d'hygiène et contrôles dans un bar ou un restaurant (entreprendre.service-public.fr)",
+        url: "https://entreprendre.service-public.fr/vosdroits/F22387",
+      },
+    ],
+    inclus: [
+      "Vitrine et porte d'entrée, à l'intérieur comme à l'extérieur accessible depuis le sol",
+      "Sols à fort passage : balayage humide, lavage, autolaveuse selon la surface",
+      "Sanitaires ouverts à la clientèle, avec réassort des consommables",
+      "Comptoir, caisse, cabines d'essayage et mobilier vu par les clients",
+      "Réserve, arrière-boutique et local à déchets",
+      "Points de contact désinfectés : poignées, rampes, terminal de paiement",
+    ],
+    pourQui: [
+      "Boutiques et points de vente de centre-ville",
+      "Salons de coiffure, barbiers et instituts",
+      "Cabinets de soins et d'esthétique recevant des patients",
+      "Restaurants, boulangeries et commerces de bouche",
+      "Agences immobilières, bancaires et de voyage",
+      "Salles de sport et studios de cours collectifs",
+    ],
+    faits: [
+      { label: "Créneau", value: "Avant l'ouverture ou après la fermeture" },
+      { label: "Fréquence", value: "2 à 7 passages par semaine" },
+      { label: "Vitrine", value: "Reprise à chaque passage" },
+    ],
+    corps: [
+      "Un commerce ne ferme pas pour être nettoyé. C'est la contrainte qui commande tout le reste : l'intervention se cale sur vos horaires d'ouverture, le plus souvent une heure avant de lever le rideau ou juste après l'avoir baissé. Nous fixons ce créneau avec vous à la signature, avec les clés ou le code d'alarme si vous nous les confiez, et nous nous y tenons. Un passage décalé en pleine journée dans une boutique gêne les clients et ne permet de toute façon pas de laver un sol.",
+      "La vitrine est la seule partie de votre commerce qu'un passant juge avant d'entrer. Elle se nettoie au mouilleur et à la raclette, bords séchés à la microfibre, et elle se reprend à chaque passage : à hauteur de main, les traces reviennent en deux jours sur une rue passante. L'extérieur est traité jusqu'à la hauteur accessible depuis le trottoir, sans nacelle ni échafaudage, ce qui couvre la quasi-totalité des devantures de rue. Au-delà, c'est un devis de vitrerie distinct.",
+      "Deux postes font ensuite la propreté perçue d'un commerce : le sol et les sanitaires. Un sol à fort passage se salit par la semelle, uniformément, et c'est l'entrée qui marque en premier. Nous adaptons la méthode au revêtement, carrelage, résine, parquet stratifié ou moquette de salle d'essayage, et nous passons l'autolaveuse dès que la surface le justifie. Les sanitaires ouverts à la clientèle se traitent à chaque passage sans exception : c'est le détail qu'un client raconte autour de lui, bien plus souvent qu'une étagère poussiéreuse.",
+      "Un commerce qui manipule des denrées alimentaires, restaurant, boulangerie ou traiteur, relève en plus de règles sanitaires propres, contrôlées par la direction départementale de la protection des populations : propreté des locaux et des installations sanitaires, gestion des déchets, traçabilité des opérations. Le plan de nettoyage reste établi par l'exploitant. Notre rôle est d'exécuter les opérations qu'il confie à un prestataire extérieur, sols, surfaces, sanitaires et local à déchets, à la fréquence qu'il a retenue.",
+      "Nous intervenons dans les commerces de Paris et des communes qui l'entourent, de Boulogne-Billancourt à Montreuil, ainsi qu'à Saint-Denis, Créteil, Vincennes, Noisy-le-Grand, Chelles et Meaux, où se trouve notre base. Le devis est établi à partir de la surface de vente, du linéaire de vitrine, du nombre de sanitaires et de la fréquence souhaitée, sans visite obligatoire et sans frais de déplacement pour chiffrer.",
+      "Beaucoup de nos clients occupent les deux types de locaux : une surface ouverte à la clientèle au rez-de-chaussée, des bureaux à l'étage. Les deux prestations se réunissent alors dans un seul contrat et un seul passage, avec un cahier des charges par zone. Notre nettoyage de bureaux traite les postes de travail, les salles de réunion et l'espace de restauration, celui des commerces la vitrine, la surface de vente et les sanitaires de la clientèle.",
+    ],
+    lienContextuel: { texte: "nettoyage de bureaux", slug: "nettoyage-bureau" },
+    tarification: {
+      question: "Combien coûte le nettoyage d'un commerce à Paris ?",
+      reponse:
+        "Le nettoyage d'un commerce se chiffre à la surface de vente et à la fréquence des passages, avec le linéaire de vitrine et le nombre de sanitaires en complément. MS Nettoyages établit le devis sur description ou sur photos et le transmet gratuitement sous 24 h, cahier des charges écrit à l'appui.",
+      facteurs: [
+        {
+          label: "Surface de vente",
+          effet:
+            "C'est la base du calcul. Une surface dégagée se traite plus vite qu'un même métrage encombré de gondoles, de portants et de présentoirs à contourner.",
+        },
+        {
+          label: "Linéaire de vitrine",
+          effet:
+            "Une devanture de six mètres reprise à chaque passage pèse autant qu'une pièce entière. C'est le poste que les commerçants sous-estiment le plus au moment de comparer deux devis.",
+        },
+        {
+          label: "Fréquence des passages",
+          effet:
+            "De deux à sept passages par semaine selon l'activité. Un commerce de bouche ou un salon demande un passage quotidien, une agence deux par semaine suffisent souvent.",
+        },
+        {
+          label: "Sanitaires ouverts au public",
+          effet:
+            "Des sanitaires accessibles à la clientèle se traitent à chaque passage et consomment du papier et du savon. Leur nombre compte davantage que les mètres carrés de la réserve.",
+        },
+        {
+          label: "Créneau d'intervention",
+          effet:
+            "Un passage avant 7 h ou après 21 h mobilise un intervenant sur une plage que nous ne pouvons pas partager avec un autre site. Il est annoncé au devis, jamais ajouté ensuite.",
+        },
+      ],
+    },
+    sectionsEditoriales: [
+      {
+        id: "types-de-commerces",
+        titre: "Quels commerces nettoyons-nous ?",
+        intro:
+          "Une boutique de prêt-à-porter, un salon de coiffure et un restaurant n'ont ni les mêmes salissures, ni les mêmes horaires, ni les mêmes obligations. Voici les cas que nous traitons le plus souvent, et ce que chacun implique concrètement pour l'organisation du passage.",
+        format: "cartes",
+        elements: [
+          {
+            titre: "Boutiques et points de vente",
+            texte:
+              "Le passage se fait avant l'ouverture, pour que les sols soient secs quand le premier client entre. Nous traitons la vitrine et la porte d'entrée, les sols de la surface de vente, le comptoir et la caisse, les cabines d'essayage et leurs miroirs, puis la réserve. Les portants et les présentoirs sont contournés, jamais déplacés sans votre accord : un agencement remonté de travers se voit immédiatement et coûte du temps à votre équipe.",
+          },
+          {
+            titre: "Salons de coiffure, barbiers et instituts",
+            texte:
+              "Les cheveux coupés s'incrustent dans les joints de carrelage et sous les fauteuils, et les produits techniques marquent les bacs et les plans. L'intervention se fait après la fermeture : aspiration complète, lavage du sol avec un produit qui ne laisse pas de film glissant, détartrage des bacs de lavage, miroirs et tablettes repris un par un. Le salon est rendu prêt pour le premier rendez-vous du lendemain matin.",
+          },
+          {
+            titre: "Restaurants et commerces de bouche",
+            texte:
+              "La salle se traite après le dernier service ou avant le premier, selon votre organisation : sols dégraissés, tables et banquettes essuyées, vitrine et sas d'entrée, sanitaires de la clientèle. En cuisine, nous intervenons sur ce que l'exploitant confie à un prestataire extérieur, le plan de nettoyage et sa traçabilité restant de sa responsabilité. Les hottes et les conduits d'extraction relèvent d'une entreprise spécialisée, que nous ne remplaçons pas.",
+          },
+          {
+            titre: "Agences, cabinets et salles d'attente",
+            texte:
+              "Une agence immobilière, un cabinet de soins ou une salle de sport partagent la même exigence : la salle d'attente et les sanitaires sont vus par tous les visiteurs, et jugés en quelques secondes. Nous y traitons les points de contact à chaque passage, poignées, accoudoirs, interrupteurs et distributeurs, ainsi que les vitrages intérieurs. Pour les cabinets de soins, le protocole de désinfection du praticien prime sur le nôtre et nous nous y conformons.",
+          },
+          {
+            titre: "Remise en état avant une ouverture",
+            texte:
+              "Une reprise de bail, une rénovation ou un changement d'enseigne se terminent par un local plein de poussière de chantier, de traces de colle et d'étiquettes sur les vitrages. Cette remise en état est une prestation ponctuelle, distincte du contrat d'entretien : elle se chiffre séparément et se planifie à date fixe, avant la pose du mobilier ou avant l'ouverture au public. Nous la réalisons une fois les corps de métier partis.",
+          },
+        ],
+      },
+      {
+        id: "horaires",
+        titre: "Quand intervenons-nous dans un commerce ouvert au public ?",
+        intro:
+          "Le créneau est la première question à régler, avant même le périmètre. Un commerce vit de ses heures d'ouverture, et une intervention qui déborde dessus coûte plus cher qu'elle ne rapporte. Voici comment nous calons le passage sur l'activité, étape par étape.",
+        format: "etapes",
+        elements: [
+          {
+            titre: "Relevé des horaires et des contraintes",
+            texte:
+              "Nous partons de vos horaires réels, jours de fermeture compris, et des moments où le local est vide. Une boulangerie ouverte à 6 h 30 et une salle de sport ouverte jusqu'à 22 h n'offrent pas la même fenêtre. Nous notons aussi les livraisons, les jours de marché et les horaires de collecte des déchets, qui occupent le trottoir et la réserve au mauvais moment.",
+          },
+          {
+            titre: "Choix du créneau et des accès",
+            texte:
+              "Vient ensuite le mode d'accès : clés confiées, code d'alarme, ouverture par un responsable présent sur place. Nous formalisons ce point par écrit avec la liste nominative des intervenants, parce qu'une intervention devant un rideau baissé sans moyen d'entrer est une intervention perdue pour les deux parties. Les clés sont remises contre décharge et restituées à la fin du contrat.",
+          },
+          {
+            titre: "Cahier des charges écrit",
+            texte:
+              "Nous listons les zones et les opérations, avec la fréquence de chacune : ce qui est repris à chaque passage, ce qui revient une fois par semaine, ce qui est traité au mois, comme les plinthes ou l'intérieur des vitrines basses. Ce document est annexé au devis avant signature. Il sert de référence quand un point de désaccord apparaît, et il évite la discussion de fin de mois sur ce qui était compris ou non.",
+          },
+          {
+            titre: "Passage et contrôle",
+            texte:
+              "L'intervenant suit toujours le même ordre : vitrine et entrée, surface de vente, sanitaires, réserve, déchets. Les sols passent en dernier pour que rien ne soit retraversé. Avant de partir, il vérifie que le local est rendu dans la configuration d'ouverture : chaises redescendues, tapis remis, lumière et alarme comme convenu avec vous.",
+          },
+          {
+            titre: "Ajustement après les premières semaines",
+            texte:
+              "Un commerce se salit rarement comme on l'avait prévu. Après trois à quatre semaines, nous reprenons le cahier des charges avec vous : une fréquence à monter sur les sanitaires, une autre à descendre sur la réserve, un créneau à décaler d'une demi-heure. La révision se fait en cours de contrat, sans avenant lourd, parce qu'un contrat qui ne colle pas à la réalité du terrain finit par être résilié.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Intervenez-vous pendant les heures d'ouverture du commerce ?",
+        answer:
+          "Non, sauf demande expresse. L'intervention se cale avant l'ouverture ou après la fermeture, selon vos horaires, pour ne gêner ni vos clients ni votre équipe. Un passage en journée reste possible sur les commerces qui l'imposent, par exemple pour la remise en état d'un sanitaire en cours de service, et il est alors chiffré sur un créneau court.",
+      },
+      {
+        question: "La vitrine est-elle comprise dans le nettoyage de commerce ?",
+        answer:
+          "Oui. La vitrine, la porte d'entrée et les surfaces vitrées accessibles depuis le sol sont reprises à chaque passage, à l'intérieur comme à l'extérieur. Les vitrages en hauteur, les enseignes et les façades qui demandent une nacelle ou un échafaudage font l'objet d'un devis distinct, parce qu'ils relèvent d'un matériel et d'une autorisation de voirie que nous chiffrons à part.",
+      },
+      {
+        question: "Faut-il nous confier les clés du magasin ?",
+        answer:
+          "C'est le fonctionnement le plus courant, mais pas une obligation. Clés remises contre décharge, code d'alarme, boîte à clés ou ouverture par un responsable présent sur place : les quatre cas existent chez nos clients. Les intervenants affectés à votre commerce sont nommés dans le contrat et ne changent pas d'une semaine sur l'autre.",
+      },
+      {
+        question: "Quelle différence avec un contrat de nettoyage de bureaux ?",
+        answer:
+          "Le périmètre et le moment. Dans un commerce, la vitrine, la surface de vente et les sanitaires ouverts au public commandent, et le passage se fait avant l'ouverture. Dans des bureaux, ce sont les postes de travail, les salles de réunion et l'espace de restauration, traités après le départ des équipes. Une entreprise qui occupe les deux peut réunir les deux prestations dans un seul contrat.",
       },
     ],
   },

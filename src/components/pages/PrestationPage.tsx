@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { MediaSlot } from "@/components/ui/MediaSlot";
+import { indexDuLien, ParagrapheAvecLien } from "@/components/ui/ParagrapheAvecLien";
 import { Section } from "@/components/ui/Section";
 import { type Landing, landings } from "@/data/landings";
 import { villes } from "@/data/villes";
@@ -44,6 +45,13 @@ export function PrestationPage({ landing }: { landing: Landing }) {
   const ton = (rang: number): "surface" | "white" => (rang % 2 === 0 ? "surface" : "white");
   const rangTarifs = sections.length;
 
+  // Lien vers la prestation voisine, posé dans le corps de page plutôt que dans
+  // la liste de fin : il est lu dans une phrase qui explique en quoi les deux
+  // prestations diffèrent, ce qui est exactement ce que le visiteur cherche à
+  // savoir quand il hésite entre les deux.
+  const lien = landing.lienContextuel;
+  const indexLien = indexDuLien(landing.corps, lien);
+
   return (
     <>
       <PageHeader title={landing.h1} lede={landing.lede} breadcrumbs={fil}>
@@ -73,9 +81,13 @@ export function PrestationPage({ landing }: { landing: Landing }) {
             </ul>
 
             <div className="mt-12 flex flex-col gap-5">
-              {landing.corps.map((paragraphe) => (
+              {landing.corps.map((paragraphe, index) => (
                 <p key={paragraphe.slice(0, 40)} className="text-muted leading-relaxed">
-                  {paragraphe}
+                  {lien && index === indexLien ? (
+                    <ParagrapheAvecLien paragraphe={paragraphe} lien={lien} />
+                  ) : (
+                    paragraphe
+                  )}
                 </p>
               ))}
             </div>

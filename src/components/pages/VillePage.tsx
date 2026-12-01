@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
+import { indexDuLien, ParagrapheAvecLien } from "@/components/ui/ParagrapheAvecLien";
 import { Section } from "@/components/ui/Section";
 import { getLanding, landings } from "@/data/landings";
 import type { Ville } from "@/data/villes";
@@ -43,9 +44,7 @@ export function VillePage({ ville }: { ville: Ville }) {
   // Seule la première occurrence porte le lien : deux liens identiques dans le
   // même texte n'apportent rien de plus.
   const lien = ville.lienContextuel;
-  const indexLien = lien
-    ? ville.corps.findIndex((paragraphe) => paragraphe.includes(lien.texte))
-    : -1;
+  const indexLien = indexDuLien(ville.corps, lien);
 
   return (
     <>
@@ -330,30 +329,6 @@ export function VillePage({ ville }: { ville: Ville }) {
       ) : null}
 
       <JsonLd data={[villeJsonLd(ville), faqJsonLd(ville.faq), breadcrumbJsonLd(fil)]} />
-    </>
-  );
-}
-
-function ParagrapheAvecLien({
-  paragraphe,
-  lien,
-}: {
-  paragraphe: string;
-  lien: { texte: string; slug: string };
-}) {
-  const debut = paragraphe.indexOf(lien.texte);
-  const fin = debut + lien.texte.length;
-
-  return (
-    <>
-      {paragraphe.slice(0, debut)}
-      <Link
-        href={`/${lien.slug}`}
-        className="text-ink-soft decoration-brand/40 hover:text-brand hover:decoration-brand underline underline-offset-4 transition-colors"
-      >
-        {lien.texte}
-      </Link>
-      {paragraphe.slice(fin)}
     </>
   );
 }

@@ -71,6 +71,7 @@ les **prestations** disent _quoi_, les **villes** disent _où_.
 | Prestation de nettoyage                     | `/` (page d'accueil)               |
 | Nettoyage de maison Paris et IDF            | `/nettoyage-maison`                |
 | Nettoyage de bureaux Paris et IDF           | `/nettoyage-bureau`                |
+| Nettoyage de commerce Paris et IDF          | `/nettoyage-commerce`              |
 | Ménage particulier Paris et IDF             | `/menage-particulier`              |
 | Nettoyage fin de chantier Paris             | `/nettoyage-fin-de-chantier-paris` |
 | Ménage après déménagement Paris et IDF      | `/menage-apres-demenagement`       |
@@ -102,7 +103,7 @@ Quatre conséquences qui ne se devinent pas à la lecture du code :
    `tests/landings.test.ts` et `tests/villes.test.ts` échouent si deux pages partagent un chapeau,
    une méta-description, un paragraphe, une question ou une réponse.
 4. **Maillage croisé complet** : chaque page de prestation liste les douze communes, chaque page
-   ville liste les six prestations, et le pied de page porte les dix-huit liens sur tout le site.
+   ville liste les sept prestations, et le pied de page porte les dix-neuf liens sur tout le site.
    Le texte des liens est toujours le couple prestation + commune, jamais « en savoir plus » :
    c'est ce texte que Google lit pour qualifier la page d'arrivée.
 
@@ -114,7 +115,7 @@ JSON-LD suivent automatiquement.
 
 ## Structure
 
-Le site tient sur **une page d'accueil** qui déroule toutes les sections, plus six pages de
+Le site tient sur **une page d'accueil** qui déroule toutes les sections, plus sept pages de
 prestation, douze pages villes et deux pages légales. Les anciennes adresses (`/services`,
 `/devis`, `/faq`, `/meaux`, les slugs suffixés `-meaux`…) redirigent en 301 vers l'ancre ou la page
 correspondante, la règle est dans `next.config.ts`.
@@ -124,7 +125,7 @@ src/
 ├─ app/                          Routes (App Router)
 │  ├─ layout.tsx                 Layout racine : police, header, footer, JSON-LD entreprise + WebSite
 │  ├─ page.tsx                   Page d'accueil, toutes les sections
-│  ├─ [slug]/page.tsx            Aiguillage : 6 pages de prestation + 12 pages villes
+│  ├─ [slug]/page.tsx            Aiguillage : 7 pages de prestation + 12 pages villes
 │  ├─ mentions-legales/          Obligations légales (LCEN)
 │  ├─ politique-de-confidentialite/  RGPD
 │  ├─ api/contact/route.ts       Réception des demandes de devis
@@ -141,7 +142,7 @@ src/
 │  └─ seo/                       JsonLd, Breadcrumbs
 │
 ├─ data/                         CONTENU ÉDITABLE, aucune logique
-│  ├─ landings.ts                ★ Les 6 pages de prestation, une par requête Google
+│  ├─ landings.ts                ★ Les 7 pages de prestation, une par requête Google
 │  ├─ villes.ts                  ★ Les 12 pages villes, une par commune couverte
 │  ├─ services.ts                Les 7 prestations de la page d'accueil
 │  ├─ zones.ts                   Les 9 zones d'intervention (Meaux + 8 départements)
@@ -209,7 +210,7 @@ L'enchaînement reprend celui de la maquette d'origine (`design/maquette-v2.html
 | 12    | Questions fréquentes       | `#faq`          | `sections/FaqSection.tsx`         |
 | 13    | Contact et devis           | `#contact`      | `sections/CtaDevis.tsx`           |
 
-La section 2 est placée juste après l'accroche à dessein : c'est le maillage vers les six pages
+La section 2 est placée juste après l'accroche à dessein : c'est le maillage vers les sept pages
 locales, et un lien haut dans la page pèse plus qu'un lien en pied de page. Les sections 9 à 11 ne
 figurent pas dans la maquette : elles portent le référencement local et le balisage `FAQPage`, qui
 sont l'objectif premier du site.

@@ -45,7 +45,7 @@ const TITRE = `Société de nettoyage Paris & Île-de-France | ${site.name}`;
 export const metadata: Metadata = {
   ...buildMetadata({
     title: TITRE,
-    description: `${site.name}, société de nettoyage à Paris et en Île-de-France : maison, bureaux, ménage, fin de chantier, déménagement et Airbnb. Devis sous ${site.delaiReponse}.`,
+    description: `${site.name}, société de nettoyage à Paris et en Île-de-France : maison, bureaux, commerces, ménage, fin de chantier, déménagement et Airbnb. Devis sous ${site.delaiReponse}.`,
     path: "/",
   }),
   // Le titre porte déjà le nom de la marque : sans `absolute`, le gabarit du
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
  * Page d'accueil.
  *
  * Elle sert deux rôles : vitrine complète de l'entreprise, et point de départ
- * vers les six pages d'atterrissage locales. La section `PrestationsLocales`
+ * vers les sept pages d'atterrissage locales. La section `PrestationsLocales`
  * assure ce maillage, sans lequel ces pages resteraient orphelines.
  *
  * La FAQ est affichée en entier ici : son balisage `FAQPage` doit correspondre
