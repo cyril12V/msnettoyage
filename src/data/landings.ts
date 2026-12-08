@@ -265,7 +265,7 @@ export const landings: readonly Landing[] = [
     icon: "briefcase",
     image: "/images/univers-bureau.jpg",
     inclus: [
-      "Open spaces, bureaux individuels et salles de réunion",
+      "Open spaces, bureaux individuels, salles de réunion et espaces communs",
       "Désinfection des postes de travail et des points de contact",
       "Sanitaires, avec réapprovisionnement des consommables",
       "Espaces de restauration, micro-ondes et réfrigérateurs",
@@ -284,9 +284,9 @@ export const landings: readonly Landing[] = [
       { label: "Engagement", value: "Sans durée minimale" },
     ],
     corps: [
-      "Un contrat d'entretien de bureaux repose sur un cahier des charges écrit : liste des zones, opérations à réaliser, fréquence de chacune et créneau d'intervention. Ce document sert de référence lors des contrôles qualité et évite les malentendus sur ce qui est inclus. Il est annexé au devis, avant signature.",
+      "Un contrat d'entretien de bureaux avec un prestataire de nettoyage repose sur un cahier des charges écrit : liste des zones, opérations à réaliser, fréquence de chacune et créneau d'intervention. Ce document sert de référence lors des contrôles qualité et évite les malentendus sur ce qui est inclus. Il est annexé au devis, avant signature.",
       "Deux postes pèsent bien plus que les autres dans la perception qu'ont vos équipes de la propreté des locaux : les sanitaires et l'espace de restauration. Ce sont les deux endroits où un manquement se remarque immédiatement, et les deux qui reviennent systématiquement dans les remontées internes. Nous les traitons à chaque passage, quelle que soit la fréquence retenue.",
-      "Les immeubles de bureaux franciliens, en particulier dans le quartier central des affaires, à La Défense et sur les axes tertiaires du 92 et du 93, imposent des règles d'accès strictes : badge nominatif, enregistrement préalable des intervenants au poste de sécurité, plages horaires fixées par le gestionnaire de l'immeuble, parfois obligation de passer par le monte-charge. Nous fournissons la liste nominative de nos intervenants et leurs justificatifs au démarrage du contrat, ce qui évite de perdre une intervention sur un refus d'accès.",
+      "Les immeubles de bureaux de la région parisienne, en particulier dans le quartier central des affaires (Opéra, Saint-Lazare, Bourse), à La Défense et sur les axes tertiaires du 92 et du 93, imposent des règles d'accès strictes : badge nominatif, enregistrement préalable des intervenants au poste de sécurité, plages horaires fixées par le gestionnaire de l'immeuble, parfois obligation de passer par le monte-charge. Nous fournissons la liste nominative de nos intervenants et leurs justificatifs au démarrage du contrat, ce qui évite de perdre une intervention sur un refus d'accès.",
       "Nous affectons les mêmes intervenants à votre site. Ils connaissent la configuration des lieux, l'alarme, les codes d'accès et les zones sensibles, ce qui réduit le temps d'intervention et rend le résultat régulier d'une semaine sur l'autre. Tous sont déclarés, et l'entreprise est couverte par une assurance responsabilité civile professionnelle.",
       "Un local qui reçoit du public obéit à une autre logique. La surface de vente d'une boutique, l'accueil d'une agence ou la salle d'un salon de coiffure se traitent avant l'ouverture des portes, et la vitrine y pèse autant que les sols. C'est l'objet de notre nettoyage de commerce, prestation distincte de celle-ci, souvent commandée en même temps lorsqu'une entreprise occupe à la fois des bureaux et un espace ouvert à la clientèle.",
     ],
@@ -819,7 +819,7 @@ export const landings: readonly Landing[] = [
     metaTitle: "Ménage après déménagement Paris & IDF | MS Nettoyages",
     metaDescription:
       "Ménage après déménagement à Paris et en Île-de-France : logement vide nettoyé de fond en comble avant l'état des lieux de sortie. Devis gratuit sous 24 h.",
-    lede: "Le ménage après déménagement est le nettoyage complet d'un logement vidé de ses meubles, réalisé avant l'état des lieux de sortie ou avant l'emménagement des occupants suivants.",
+    lede: "Le ménage après déménagement est le nettoyage complet d'un logement vidé de ses meubles, appartement ou maison, réalisé avant l'état des lieux de sortie ou avant l'emménagement des occupants suivants.",
     icon: "sparkle",
     image: "/images/cas-apres-travaux.jpg",
     inclus: [
