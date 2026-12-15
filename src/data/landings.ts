@@ -393,7 +393,7 @@ export const landings: readonly Landing[] = [
     metaTitle: "Nettoyage de commerce Paris & Île-de-France | MS Nettoyages",
     metaDescription:
       "Nettoyage de commerce à Paris et en Île-de-France : vitrine, sols à fort passage et sanitaires de la clientèle, avant l'ouverture ou après la fermeture.",
-    lede: "Le nettoyage de commerce est l'entretien d'un local qui reçoit du public, boutique, salon, cabinet ou restaurant, réalisé avant l'ouverture ou après la fermeture pour ne pas interrompre l'activité. MS Nettoyages l'assure à Paris et dans les communes voisines.",
+    lede: "Le nettoyage de commerce est l'entretien d'un local commercial qui reçoit du public, boutique, salon, cabinet ou restaurant, réalisé avant l'ouverture ou après la fermeture pour ne pas interrompre l'activité. MS Nettoyages l'assure à Paris et dans les communes voisines.",
     icon: "store",
     image: "/images/univers-commerce.jpg",
     sources: [
