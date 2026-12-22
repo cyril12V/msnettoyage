@@ -475,7 +475,7 @@ export const villes: readonly Ville[] = [
       {
         slug: "menage-particulier",
         raison:
-          "Le centre ancien compte beaucoup de logements occupés à l'année par des actifs et des retraités, demandeurs d'un passage régulier.",
+          "Le centre ancien compte beaucoup de logements occupés à l'année par des actifs et des retraités, qui cherchent une femme de ménage pour un passage régulier.",
       },
       {
         slug: "nettoyage-bureau",
@@ -536,7 +536,7 @@ export const villes: readonly Ville[] = [
     metaTitle: "Nettoyage de bureaux et ménage à Torcy (77200) | MS Nettoyages",
     metaDescription:
       "Nettoyage à Torcy et dans le Val Maubuée : entretien de bureaux, ménage de résidence, fin de chantier et rotation locative. Devis gratuit sous 24 h.",
-    lede: "MS Nettoyages intervient à Torcy (77200), ville-centre du Val Maubuée, pour l'entretien de bureaux, le ménage de résidences et la remise en état de logements.",
+    lede: "MS Nettoyages intervient à Torcy (77200), ville-centre du Val Maubuée, pour l'entretien de bureaux, le ménage à domicile et la remise en état de logements locatifs entre deux occupants.",
     secteurs: [
       "Centre urbain et gare RER A",
       "Arche Guédon",
@@ -545,8 +545,8 @@ export const villes: readonly Ville[] = [
       "Base de loisirs et bord du lac",
     ],
     corps: [
-      "Torcy a été bâtie pour l'essentiel entre 1975 et 1995, dans le cadre de la ville nouvelle de Marne-la-Vallée. Le parc est donc homogène et récent à l'échelle francilienne : résidences en copropriété, parties communes larges, halls vitrés, parkings souterrains. La demande y porte beaucoup sur l'entretien de parties communes et sur les surfaces vitrées, deux postes où le résultat se voit immédiatement et où l'irrégularité d'un prestataire se remarque tout de suite.",
-      "Le pôle de la gare RER A concentre des bureaux, des sièges régionaux et des services publics. Les contrats de bureaux y ressemblent à ceux de la petite couronne : cahier des charges écrit, passage en soirée, badge d'accès, contrôle qualité formalisé. La différence est le stationnement, largement plus simple qu'à Paris, ce qui permet des interventions plus rapides à surface égale.",
+      "Torcy a été bâtie pour l'essentiel entre 1975 et 1995, dans le cadre de la ville nouvelle de Marne-la-Vallée. Le parc est donc homogène et récent à l'échelle francilienne : résidences en copropriété, parties communes larges, halls vitrés, parkings souterrains. La demande y porte beaucoup sur l'entretien de parties communes et sur les surfaces vitrées, deux postes où le résultat se voit immédiatement et où l'irrégularité d'une société de propreté se remarque tout de suite.",
+      "Le pôle de la gare RER A concentre des bureaux, des sièges régionaux et des services publics. Les contrats de bureaux qu'on y confie à une agence de nettoyage ressemblent à ceux de la petite couronne : cahier des charges écrit, passage en soirée, badge d'accès, contrôle qualité formalisé. La différence est le stationnement, largement plus simple qu'à Paris, ce qui permet des interventions plus rapides à surface égale.",
       "Le Val Maubuée forme un ensemble cohérent avec Noisiel, Lognes, Champs-sur-Marne et Émerainville. Nous y intervenons dans une même tournée, y compris pour des passages courts et fréquents qui ne seraient pas rentables sur une commune isolée.",
       "L'entretien des halls vitrés est le poste le plus sensible du Val Maubuée. Les résidences des années 1980 ont des entrées largement vitrées, exposées plein sud pour beaucoup d'entre elles : les traces de pluie et les projections y sont visibles en permanence, et un passage hebdomadaire ne suffit pas à donner l'impression d'un hall propre. Nous recommandons deux passages courts plutôt qu'un passage long, et le devis est construit sur cette base.",
       "Le secteur compte aussi des équipements publics et associatifs qui fonctionnent en horaires décalés : salles polyvalentes, gymnases, locaux associatifs, structures d'accueil de jeunes enfants. Ces sites imposent un nettoyage entre deux créneaux d'occupation, parfois en milieu de journée, avec un protocole de désinfection renforcé là où des enfants sont accueillis. Le créneau est fixé au contrat et ne bouge pas d'une semaine sur l'autre, car il conditionne l'ouverture du site.",
