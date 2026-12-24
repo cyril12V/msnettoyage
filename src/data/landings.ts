@@ -85,6 +85,14 @@ export type Landing = {
    */
   lienContextuel?: { texte: string; slug: string };
   /**
+   * Lien du corps de page vers un article de conseil, sur la première
+   * occurrence de `texte`, dans un autre paragraphe que `lienContextuel`.
+   * Sans lui, un article n'a pour lien entrant que la page `/blog` : la
+   * prestation dont il prépare l'achat doit y renvoyer. `slug` est celui de
+   * l'article, sans le préfixe `blog/`.
+   */
+  lienArticle?: { texte: string; slug: string };
+  /**
    * Section tarifaire.
    *
    * « Combien ça coûte » est la première question de tout visiteur et l'une des
@@ -291,6 +299,7 @@ export const landings: readonly Landing[] = [
       "Un local qui reçoit du public obéit à une autre logique. La surface de vente d'une boutique, l'accueil d'une agence ou la salle d'un salon de coiffure se traitent avant l'ouverture des portes, et la vitrine y pèse autant que les sols. C'est l'objet de notre nettoyage de commerce, prestation distincte de celle-ci, souvent commandée en même temps lorsqu'une entreprise occupe à la fois des bureaux et un espace ouvert à la clientèle.",
     ],
     lienContextuel: { texte: "nettoyage de commerce", slug: "nettoyage-commerce" },
+    lienArticle: { texte: "cahier des charges", slug: "cahier-des-charges-nettoyage-bureaux" },
     tarification: {
       question: "Combien coûte le nettoyage de bureaux à Paris ?",
       reponse:

@@ -1,3 +1,4 @@
+import { articles } from "@/data/articles";
 import { landings } from "@/data/landings";
 import { villes } from "@/data/villes";
 
@@ -52,8 +53,11 @@ export const footerNav: readonly NavLink[] = [
   { href: "/#univers", label: "Nos univers" },
   { href: "/#zones", label: "Zones d'intervention" },
   { href: "/#faq", label: "Questions fréquentes" },
+  // La rubrique conseils n'apparaît qu'une fois un article publié : avant, elle
+  // répond 404. Ce lien présent sur toutes les pages est ce qui la fait explorer.
+  ...(articles.length ? [{ href: "/blog", label: "Conseils" }] : []),
   { href: "/#contact", label: "Demander un devis" },
-] as const;
+];
 
 /** Liens légaux du pied de page. */
 export const legalNav: readonly NavLink[] = [

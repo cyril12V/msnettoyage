@@ -37,6 +37,14 @@ function imagesAccueil(): string[] {
   return [...new Set([...fixes, ...depuisDonnees])].map((chemin) => absoluteUrl(chemin));
 }
 
+/** Date la plus récente des articles, publication ou modification. */
+function derniereDateArticle(): string {
+  return articles
+    .map((article) => article.dateModification ?? article.datePublication)
+    .sort()
+    .at(-1) as string;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // Pas de `lastModified` : la seule date disponible était celle du build,
   // identique sur toutes les URL et donc fausse pour la plupart. Google ignore
@@ -87,13 +95,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // sitemap entier la confiance que Google lui accorde.
     ...(articles.length
       ? [
+          // Ici, et ici seulement, une vraie date : celle de publication ou de
+          // dernière modification réelle de l'article, tenue dans la donnée.
           {
             url: absoluteUrl("/blog"),
+            lastModified: derniereDateArticle(),
             changeFrequency: "monthly" as const,
             priority: 0.6,
           },
           ...articles.map((article) => ({
             url: absoluteUrl(`/blog/${article.slug}`),
+            lastModified: article.dateModification ?? article.datePublication,
             changeFrequency: "yearly" as const,
             priority: 0.5,
           })),

@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { indexDuLien, ParagrapheAvecLien } from "@/components/ui/ParagrapheAvecLien";
 import { Section } from "@/components/ui/Section";
+import { getArticle } from "@/data/articles";
 import { type Landing, landings } from "@/data/landings";
 import { villes } from "@/data/villes";
 import { zones } from "@/data/zones";
@@ -52,6 +53,14 @@ export function PrestationPage({ landing }: { landing: Landing }) {
   const lien = landing.lienContextuel;
   const indexLien = indexDuLien(landing.corps, lien);
 
+  // Lien vers l'article de conseil, seulement s'il est publié : un lien vers un
+  // article retiré mènerait à un 404.
+  const lienArticle =
+    landing.lienArticle && getArticle(landing.lienArticle.slug)
+      ? { texte: landing.lienArticle.texte, slug: `blog/${landing.lienArticle.slug}` }
+      : undefined;
+  const indexArticle = indexDuLien(landing.corps, lienArticle);
+
   return (
     <>
       <PageHeader title={landing.h1} lede={landing.lede} breadcrumbs={fil}>
@@ -85,6 +94,8 @@ export function PrestationPage({ landing }: { landing: Landing }) {
                 <p key={paragraphe.slice(0, 40)} className="text-muted leading-relaxed">
                   {lien && index === indexLien ? (
                     <ParagrapheAvecLien paragraphe={paragraphe} lien={lien} />
+                  ) : lienArticle && index === indexArticle ? (
+                    <ParagrapheAvecLien paragraphe={paragraphe} lien={lienArticle} />
                   ) : (
                     paragraphe
                   )}
